@@ -1,0 +1,40 @@
+import re
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Sample resume text
+resume_text = """
+Harsh Chauhan is a Computer Engineering student skilled in Python, Machine Learning,
+Deep Learning, Natural Language Processing, TensorFlow, and Data Science.
+He has built projects like Chatbot, NLP Pipeline, and AI Web Applications.
+"""
+
+# Predefined skill keywords
+skill_keywords = [
+    "python", "machine learning", "deep learning",
+    "natural language processing", "nlp",
+    "tensorflow", "data science", "chatbot"
+]
+
+# Clean text
+cleaned_text = resume_text.lower()
+
+# Extract skills present in resume
+found_skills = [skill for skill in skill_keywords if skill in cleaned_text]
+
+print("📄 Resume Analyzer\n")
+print("Detected Skills:")
+for skill in found_skills:
+    print("-", skill.title())
+
+# TF-IDF Analysis (Keyword Importance)
+vectorizer = TfidfVectorizer(stop_words='english')
+X = vectorizer.fit_transform([resume_text])
+
+print("\nTop Important Words (TF-IDF based):")
+feature_array = vectorizer.get_feature_names_out()
+tfidf_scores = X.toarray()[0]
+
+# Get top 5 important words
+top_indices = tfidf_scores.argsort()[-5:][::-1]
+for index in top_indices:
+    print("-", feature_array[index])
